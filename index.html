@@ -3,24 +3,111 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Em busca do one pice</title>
+    <title>Em Busca do One Piece - Mapas Fictícios</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(#001f3f, #000033);
+            color: #ffdd57;
+            text-align: center;
+            margin: 0;
+            padding: 20px;
+        }
+        .passo {
+            display: none;
+            background: rgba(0, 30, 80, 0.95);
+            border: 4px solid #ffdd57;
+            border-radius: 16px;
+            padding: 30px;
+            max-width: 1000px;
+            margin: 20px auto;
+        }
+        .passo.ativo { display: block; }
+
+        .mapa-container {
+            margin: 20px 0;
+            border: 6px solid #ffdd57;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 0 30px #ffdd57;
+        }
+        .mapa-container img {
+            width: 100%;
+            max-height: 480px;
+            object-fit: contain;
+            background: #000;
+        }
+
+        button {
+            background: #c8102e;
+            color: white;
+            border: none;
+            padding: 16px 32px;
+            margin: 10px;
+            font-size: 1.2em;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #ffdd57;
+            color: #001f3f;
+        }
+    </style>
 </head>
 <body>
+    <h1>🏴‍☠️ MAPA DO TESOURO FICTÍCIO 🏴‍☠️</h1>
     <main>
-      <div class="passo ativo" id="passo-0">
-          <p><em uma ilha pequena um grande rei dos piaratas antes de partir deixou um tesouro para os piaratas da proximas geraçãos e quem encontra lo sera o novo rei dos piratas, ele dexou um mapa para que podemos ter dicas desse grande tesouro</p>
-           <button class="btn-proximo" data-proximo="1">marineford</button>
-           <button class="btn-proximo" data-proximo="2">easte blue</button>
-          </div>
-      <div class="passo ativo" id="passo-0">
-        <p> em um mapa antigo e desgastado que tinha acabado de furtar. Nele, linhas douradas indicavam uma rota que os navegadores comuns juravam ser impossível, resolvo tentar/p>
-        <button class="btn-proximo" data-proximo="1">east blue</button>
-        <button class="btn-proximo" data-proximo="2">marineford</button>
-</div>
+        <div class="passo ativo" id="passo-0">
+            <p><strong>Mapa Antigo do Mundo de One Piece</strong></p>
+            <div class="mapa-container">
+                <img id="mapa0" src="https://picsum.photos/id/1015/1000/480" alt="Mapa Geral Fictício">
+            </div>
+            <button data-proximo="1">🌊 East Blue</button>
+            <button data-proximo="2">⚓ Marineford</button>
+        </div>
+
+        <div class="passo" id="passo-1">
+            <h2>🌊 East Blue - Ilhas Tranquilas</h2>
+            <div class="mapa-container">
+                <img id="mapa1" src="https://picsum.photos/id/1016/1000/480" alt="Mapa East Blue">
+            </div>
+            <button data-proximo="3">Juntar-se ao bando</button>
+            <button data-proximo="4">Ir sozinho</button>
+        </div>
+
+        <div class="passo" id="passo-2">
+            <h2>⚓ Marineford - Fortaleza da Marinha</h2>
+            <div class="mapa-container">
+                <img id="mapa2" src="https://picsum.photos/id/201/1000/480" alt="Mapa Marineford">
+            </div>
+            <button data-proximo="5">Fugir</button>
+            <button data-proximo="6">Atacar</button>
+        </div>
+
+        <!-- Outros passos -->
+        <div class="passo" id="passo-3"><h2>Com os Chapéus de Palha!</h2><button onclick="finalFeliz()">Avançar</button></div>
+        <div class="passo" id="passo-4"><h2>Sozinho no mar...</h2><button onclick="finalRuim()">Continuar</button></div>
+        <div class="passo" id="passo-5"><h2>Entrando no Grand Line!</h2><button onclick="finalMedio()">Explorar</button></div>
+        <div class="passo" id="passo-6"><h2>Game Over</h2><button onclick="reiniciar()">Reiniciar</button></div>
     </main>
-        
-        
-        
-        
+
+    <script>
+        // Mesma lógica de antes
+        document.querySelectorAll('.btn-proximo, button[data-proximo]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const id = btn.getAttribute('data-proximo');
+                document.querySelectorAll('.passo').forEach(p => p.classList.remove('ativo'));
+                document.getElementById(`passo-${id}`).classList.add('ativo');
+            });
+        });
+
+        function finalFeliz() { alert("🏆 Você encontrou o One Piece!"); reiniciar(); }
+        function finalRuim() { alert("😢 Capturado..."); reiniciar(); }
+        function finalMedio() { alert("🪙 Grande tesouro!"); reiniciar(); }
+        function reiniciar() { 
+            document.querySelectorAll('.passo').forEach(p => p.classList.remove('ativo'));
+            document.getElementById('passo-0').classList.add('ativo');
+        }
+    </script>
 </body>
 </html>
